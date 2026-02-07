@@ -2,7 +2,7 @@ node_modules
 .next
 out
 dist
+.vercel
 .DS_Store
 *.log
 .env*
-
