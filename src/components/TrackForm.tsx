@@ -30,7 +30,7 @@ type TrackResponse = {
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white/85 p-6 shadow-card">
+    <section className="animate-fade-up rounded-3xl border border-slate-200/70 bg-white/70 p-6 shadow-card backdrop-blur">
       <div className="text-base font-semibold text-slate-900">{title}</div>
       <div className="mt-5">{children}</div>
     </section>
@@ -85,38 +85,56 @@ export function TrackForm({ initialToken, initialOrderNo }: { initialToken?: str
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <div className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-white/60 px-3 py-1 text-xs font-medium text-slate-700">
-          주문조회
+        <div className="flex items-center gap-3">
+          <div className="grid h-10 w-10 place-items-center rounded-2xl bg-slate-900 text-white shadow-sm">
+            <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+              <path
+                fillRule="evenodd"
+                d="M2.5 9.5A7.5 7.5 0 1 1 10 17a7.46 7.46 0 0 1-4.83-1.76l-2.4.78a1 1 0 0 1-1.26-1.26l.78-2.4A7.46 7.46 0 0 1 2.5 9.5Zm7.5-5.5a5.5 5.5 0 0 0-4.02 9.26 1 1 0 0 1 .25 1.01l-.3.92.92-.3a1 1 0 0 1 1.01.25A5.5 5.5 0 1 0 10 4Z"
+                clipRule="evenodd"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">주문 상태 조회</h1>
+            <p className="mt-1 text-sm leading-6 text-slate-600">
+              조회 토큰 또는 접수번호로 주문 상태를 확인합니다. 보안을 위해 연락처 확인이 필요합니다.
+            </p>
+          </div>
         </div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">주문 상태 조회</h1>
-        <p className="text-sm leading-6 text-slate-600">
-          조회 토큰 또는 접수번호로 주문 상태를 확인합니다. 보안을 위해 연락처 확인이 필요합니다.
-        </p>
       </header>
 
       <Card title="조회 정보 입력">
         <div className="space-y-4">
-          <div className="grid gap-2 sm:grid-cols-2">
-            <label className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/70 px-4 py-3 text-sm">
-              <input
-                type="radio"
-                name="trackMode"
-                className="h-4 w-4"
-                checked={mode === "token"}
-                onChange={() => setMode("token")}
-              />
-              <span className="font-medium text-slate-900">조회 토큰으로 조회</span>
-            </label>
-            <label className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/70 px-4 py-3 text-sm">
-              <input
-                type="radio"
-                name="trackMode"
-                className="h-4 w-4"
-                checked={mode === "orderNo"}
-                onChange={() => setMode("orderNo")}
-              />
-              <span className="font-medium text-slate-900">접수번호로 조회</span>
-            </label>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <button
+              type="button"
+              className={
+                mode === "token"
+                  ? "flex-1 rounded-2xl border border-slate-900 bg-slate-900 px-4 py-3 text-left text-sm font-semibold text-white shadow-sm"
+                  : "flex-1 rounded-2xl border border-slate-200/80 bg-white/70 px-4 py-3 text-left text-sm font-semibold text-slate-900 shadow-sm hover:bg-white"
+              }
+              onClick={() => setMode("token")}
+            >
+              조회 토큰으로 조회
+              <div className={mode === "token" ? "mt-1 text-xs text-white/80" : "mt-1 text-xs text-slate-600"}>
+                success 화면에서 복사한 토큰
+              </div>
+            </button>
+            <button
+              type="button"
+              className={
+                mode === "orderNo"
+                  ? "flex-1 rounded-2xl border border-slate-900 bg-slate-900 px-4 py-3 text-left text-sm font-semibold text-white shadow-sm"
+                  : "flex-1 rounded-2xl border border-slate-200/80 bg-white/70 px-4 py-3 text-left text-sm font-semibold text-slate-900 shadow-sm hover:bg-white"
+              }
+              onClick={() => setMode("orderNo")}
+            >
+              접수번호로 조회
+              <div className={mode === "orderNo" ? "mt-1 text-xs text-white/80" : "mt-1 text-xs text-slate-600"}>
+                예: ODR-YYYYMMDD-1234
+              </div>
+            </button>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2">
@@ -152,6 +170,9 @@ export function TrackForm({ initialToken, initialOrderNo }: { initialToken?: str
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="예: 010-1234-5678"
                 inputMode="tel"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") void submit();
+                }}
               />
             </FormField>
           </div>
@@ -175,7 +196,7 @@ export function TrackForm({ initialToken, initialOrderNo }: { initialToken?: str
             <Timeline status={result.status} />
 
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
+              <div className="rounded-3xl border border-slate-200/70 bg-white/60 p-5">
                 <div className="text-xs font-medium text-slate-500">접수번호</div>
                 <div className="mt-1 font-mono text-sm font-semibold text-slate-900">{result.orderNo}</div>
                 <div className="mt-2 text-xs text-slate-500">
@@ -183,7 +204,7 @@ export function TrackForm({ initialToken, initialOrderNo }: { initialToken?: str
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
+              <div className="rounded-3xl border border-slate-200/70 bg-white/60 p-5">
                 <div className="text-xs font-medium text-slate-500">요약</div>
                 <div className="mt-1 text-sm text-slate-900">
                   {result.payload.fabricType} / {result.payload.colorPattern}
@@ -201,4 +222,3 @@ export function TrackForm({ initialToken, initialOrderNo }: { initialToken?: str
     </div>
   );
 }
-

@@ -24,8 +24,8 @@ export function Timeline({ status }: { status: OrderStatus }) {
           <div
             key={s.key}
             className={cn(
-              "rounded-2xl border p-4",
-              done ? "border-slate-200 bg-white/85 shadow-sm" : "border-slate-200 bg-white/50"
+              "rounded-3xl border p-4",
+              done ? "border-slate-200/70 bg-white/70 shadow-sm" : "border-slate-200/70 bg-white/45"
             )}
           >
             <div className="flex items-center justify-between">
@@ -45,4 +45,3 @@ export function Timeline({ status }: { status: OrderStatus }) {
     </div>
   );
 }
-

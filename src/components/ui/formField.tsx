@@ -18,17 +18,12 @@ export function FormField({ id, label, required, hint, error, children }: Props)
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between gap-3">
-        <label htmlFor={id} className="text-sm font-medium text-slate-900">
-          {label}
+      <div className="flex items-start justify-between gap-3">
+        <label htmlFor={id} className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+          <span>{label}</span>
+          {required ? <span className="h-1.5 w-1.5 rounded-full bg-rose-500" aria-hidden="true" /> : null}
         </label>
-        <span
-          className={
-            required
-              ? "rounded-full bg-slate-900 px-2 py-0.5 text-[11px] font-medium text-white"
-              : "rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600"
-          }
-        >
+        <span className={required ? "text-xs font-semibold text-rose-700" : "text-xs font-medium text-slate-500"}>
           {required ? "필수" : "선택"}
         </span>
       </div>
@@ -46,4 +41,3 @@ export function FormField({ id, label, required, hint, error, children }: Props)
     </div>
   );
 }
-

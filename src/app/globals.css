@@ -2,20 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    --bg: 248 250 252;
+    --fg: 15 23 42;
+  }
+}
+
 html,
 body {
   height: 100%;
 }
 
 body {
-  color: rgb(15 23 42);
+  color: rgb(var(--fg));
+  background: linear-gradient(to bottom, rgb(var(--bg)), rgb(241 245 249));
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
   background:
-    radial-gradient(900px 500px at 20% 0%, rgba(59, 130, 246, 0.10), transparent 60%),
-    radial-gradient(800px 500px at 90% 10%, rgba(16, 185, 129, 0.10), transparent 55%),
-    linear-gradient(to bottom, rgb(248 250 252), rgb(241 245 249));
+    radial-gradient(900px 560px at 18% 0%, rgba(30, 64, 175, 0.10), transparent 62%),
+    radial-gradient(900px 560px at 85% 12%, rgba(5, 150, 105, 0.10), transparent 60%),
+    radial-gradient(600px 420px at 55% 110%, rgba(2, 132, 199, 0.08), transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(15, 23, 42, 0.03),
+      rgba(15, 23, 42, 0.03) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+  mix-blend-mode: multiply;
+  opacity: 0.55;
 }
 
 ::selection {
   background: rgba(59, 130, 246, 0.2);
 }
-
